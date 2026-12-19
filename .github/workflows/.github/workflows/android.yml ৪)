@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -26,11 +26,13 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Extract Android Project
+        run: unzip -o AR_Laser_Wars_Android_Source_Foundation.zip -d .
+
       - name: Build APK
         run: gradle assembleDebug
 
       - name: Upload APK
-        if: success(
         uses: actions/upload-artifact@v4
         with:
           name: AR-Laser-Wars-APK
